@@ -3,12 +3,19 @@ import { React } from "@webpack/common";
 
 function PingBadge({ ping }: { ping: number | null; }) {
     if (ping == null || ping <= 0) return null;
+
+    const color = ping < 80
+        ? "#23a55a"
+        : ping < 150
+            ? "#f0b232"
+            : "#f23f43";
+
     return (
         <div style={{
-            fontSize: "12px",
+            fontSize: "11px",
             fontWeight: 500,
             lineHeight: "16px",
-            color: "var(--text-muted)",
+            color,
             fontVariantNumeric: "tabular-nums",
             marginTop: "-2px",
         }}>
